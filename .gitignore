@@ -1,0 +1,16 @@
+node_modules/
+dist/
+release/
+# The finished installer to share (too big for GitHub; made again with npm run dist:win).
+Media Edit out/
+*.log
+# Made by the installer build: Electron's downloaded playback file and the generated uninstall script.
+build/free-ffmpeg/
+build/installer.nsh
+# Sample media for tests stays on your own computer.
+tests/fixtures/*
+/pack
+# Made by the installer build: the Explorer video picture maker.
+build/thumbs/
+# Made by the installer build: AAC sound through Windows.
+build/decode/

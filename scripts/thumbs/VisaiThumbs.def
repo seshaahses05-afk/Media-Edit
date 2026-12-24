@@ -1,0 +1,4 @@
+LIBRARY VisaiThumbs
+EXPORTS
+  DllGetClassObject PRIVATE
+  DllCanUnloadNow PRIVATE

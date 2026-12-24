@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "outDir": "dist/node"
+  },
+  "include": ["src/main", "src/services", "src/core", "src/shared"],
+  "exclude": ["src/core/sync/sync-worker.ts", "src/core/sync/wave-worker.ts", "src/core/audio/spec-worker.ts", "src/core/audio/detail-worker.ts", "src/core/audio/edit-worker.ts"]
+}

@@ -1,0 +1,112 @@
+{
+  "name": "media-edit",
+  "productName": "Media Edit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Media Edit: video organizer and editor for editors and photographers.",
+  "main": "dist/node/main/main.js",
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && node scripts/copy-static.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "npm run build && node --test \"tests/unit/**/*.test.mjs\"",
+    "release-check": "node scripts/release-check.mjs",
+    "dist:win": "npm run build && node scripts/pack-dist.mjs && node scripts/make-installer-nsh.mjs && node scripts/free-ffmpeg.mjs && node scripts/build-shell-helper.mjs && node scripts/build-thumbs.mjs && node scripts/build-decode.mjs && electron-builder --win nsis --x64 && node scripts/release-check.mjs && node scripts/copy-installer.mjs"
+  },
+  "author": "VISAI Studio",
+  "license": "MIT",
+  "build": {
+    "appId": "com.visaistudio.visaimedia",
+    "publish": null,
+    "productName": "Media Edit",
+    "copyright": "© 2026 VISAI Studio",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "npmRebuild": false,
+    "afterPack": "scripts/after-pack.cjs",
+    "extraFiles": [
+      {
+        "from": "build/shell-helper/VisaiShell.exe",
+        "to": "VisaiShell.exe"
+      },
+      {
+        "from": "build/thumbs/VisaiThumbs.dll",
+        "to": "VisaiThumbs.dll"
+      },
+      {
+        "from": "build/decode/VisaiDecode.exe",
+        "to": "VisaiDecode.exe"
+      }
+    ],
+    "files": [
+      "package.json",
+      {
+        "from": "pack/dist",
+        "to": "dist",
+        "filter": [
+          "**/*",
+          "!**/*.map"
+        ]
+      },
+      "models/**",
+      "licenses/**",
+      "!**/*.map",
+      "!node_modules/onnxruntime-web/dist/!(ort.wasm.min.mjs|ort-wasm-simd-threaded.wasm|ort-wasm-simd-threaded.mjs)",
+      "!node_modules/onnxruntime-web/{lib,types,docs}/**",
+      "!node_modules/{@protobufjs,@types,flatbuffers,guid-typescript,long,onnxruntime-common,platform,protobufjs,undici-types}/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "src/renderer/brand/app-icon.ico",
+      "executableName": "Media Edit"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Media Edit",
+      "uninstallDisplayName": "Media Edit",
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "artifactName": "Media Edit Setup ${version}.exe"
+    },
+    "asarUnpack": [
+      "licenses/**",
+      "models/**",
+      "node_modules/onnxruntime-web/**"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "loadBrowserProcessSpecificV8Snapshot": false,
+      "grantFileProtocolExtraPrivileges": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "electron": "^45.0.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  }
+}

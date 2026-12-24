@@ -1,0 +1,64 @@
+/* Theme tokens from the approved design. Change colours here only. */
+:root {
+  --bg: #121417;
+  --bg-deep: #0F1113;
+  --bg-black: #0B0C0E;
+  --panel: #1A1D21;
+  --panel-2: #15181B;
+  --raised: #22262B;
+  --border: #2E333A;
+  --border-soft: #23272D;
+  --border-strong: #3A4048;
+  --text: #E6E8EB;
+  --text-bright: #F3F4F6;
+  --text-2: #C3C8CE;
+  --text-3: #A3A9B1;
+  --muted: #8B929B;
+  --faint: #6B7280;
+
+  /* The accent colour: green #45E397. */
+  --accent: #45E397;
+  --accent-hover: #7CEDB6;
+  --accent-soft: #45E39726;
+  --accent-ring: #45E39780;
+  --on-accent: #0A1F15;
+
+  --used-bg: #1E3A5C;
+  --used-fg: #B5DAFF;
+  --unused-bg: #2E333A;
+  --unused-fg: #C3C8CE;
+
+  --label-red: #E5534B;
+  --label-yellow: #E3B341;
+  --label-green: #3FB950;
+  --label-blue: #4C9EFF;
+  --label-purple: #A371F7;
+
+  --in-mark: #3FD07A;
+  --out-mark: #FF5A52;
+  --star: #F5C04A;
+  --fav: #F38BA8;
+  --warn-bg: #3B2C1A;
+  --warn-fg: #FFCF8A;
+  --ok-bg: #163327;
+  --ok-fg: #7EE2A8;
+  --keep: #3FB950;
+  --reject: #E5534B;
+  --wave: #7FA6D6;
+  --wave-off: #4A5563;
+
+  /* Inter / JetBrains Mono are used if installed; they are not shipped. */
+  --font-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --radius: 8px;
+}
+
+/* One title bar: with Windows' buttons drawn over the page (html.wco), each screen's top row
+   is the title bar — drag it to move the window, double-click to maximise — and keeps room at its right for the
+   buttons. Its buttons, menus and fields still take clicks. */
+html.wco :is(.topbar.compact-top, .vt-header, .mc-header, .rp-head) {
+  -webkit-app-region: drag; min-height: 40px; box-sizing: border-box; padding-right: calc(var(--wco-right, 138px) + 12px);
+}
+html.wco :is(.topbar.compact-top, .vt-header, .mc-header, .rp-head) :is(button, a, input, select, textarea, label, summary, [role="button"], [role="menuitem"], [role="tab"], [role="switch"], [tabindex], .menubar, .no-drag) {
+  -webkit-app-region: no-drag;
+}
